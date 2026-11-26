@@ -1,0 +1,28 @@
+# Trainer Card
+
+**Trainer:** Nathan
+**Level:** 1
+**Total XP:** 0 / 500 to Level 2
+**Streak:** 🔥 0 days
+**Partner Pokemon:** _(pick one from data/pokedex.json)_
+
+## Badges
+
+| Badge | Status |
+|-------|--------|
+| 🔍 Pokedex Badge | ⬜ |
+| ⚔️ Move Badge | ⬜ |
+| 🥊 Duel Badge | ⬜ |
+| 🏆 League Badge | ⬜ |
+
+## Route log
+
+| Date | Day | Route | Main (100) | ✨ Shiny (50) | XP earned |
+|------|-----|-------|:----------:|:------------:|----------:|
+| | 1 | Littleroot Town: Read the Pokedex | ⬜ | ⬜ | |
+| | 2 | Route 101: Find a Pokemon | ⬜ | ⬜ | |
+| | 3 | Oldale Town: Stat Bars | ⬜ | ⬜ | |
+| | 4 | Route 102: Filter by Type | ⬜ | ⬜ | |
+| | 5 | Petalburg Woods: The Menu Loop | ⬜ | ⬜ | |
+| | 6 | Route 104: Head-to-Head | ⬜ | ⬜ | |
+| | 7 | 🏟️ Gym Battle: The Full Pokedex (300) | ⬜ | ⬜ | |
