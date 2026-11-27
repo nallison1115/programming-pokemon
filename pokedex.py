@@ -19,6 +19,14 @@ def find_pokemon(pokedex, name=None, dex_id=None):
                 return i
     return None
 
+def bst_ranking(pokedex):
+    bst_all = {}
+    for i in pokedex:
+        bst_all[i['name']] = sum(i['base_stats'].values())
+        sorted_data = dict(sorted(bst_all.items(), key=lambda item: (-item[1], item[0])))
+        bst_list = list(sorted_data.keys())
+    return bst_list
+
 # Helper to convert normalize input and convert to int if digits
 def _normalize_input(input):
     if input.strip().isdigit():
@@ -27,8 +35,15 @@ def _normalize_input(input):
         return input.lower().strip()
     return None
 
+# Create stat bar
 def _stat_bar(value):
     return "\u2588" * (value // 10)
+
+# Return a star if the highest value beside a stat bar
+def _is_highest_stat(value, highest_value):
+    if value == highest_value:
+        return "\u2b50"
+    return ""
 
 # Important data
 stats_dict:dict = {
@@ -111,6 +126,13 @@ def day_3(pokedex):
     else:
         result = find_pokemon(pokedex, name=normal_search_input)
 
+    # Find highest base stat
+    highest_stat = max(result['base_stats'], key=result['base_stats'].get)
+    print(type(highest_stat))
+
+    # Get bst ranking
+    bst_rank = bst_ranking(pokedex)
+
     if result is None:
         print("That Pokemon isn't in the Pokedex.")
     else:
@@ -118,9 +140,11 @@ def day_3(pokedex):
         print(f"#{result['dex_number']} {result['name']}")
         print(f"{'Type:':<12}{'/'.join(result['types'])}")
         for k,v in stats_dict.items():
-            print(f"{v:<12}{result['base_stats'][k]:<5}{_stat_bar(result['base_stats'][k])}")
+            print(f"{v:<12}{result['base_stats'][k]:<5}{_stat_bar(result['base_stats'][k])}{_is_highest_stat(k, highest_value=highest_stat)}")
             bst.append(int(result['base_stats'][k]))
-        print(f"{'Total:':<12}{sum(bst)}")
+        print(f"{'Total:':<12}{sum(bst)} (rank {bst_rank.index(result['name'])+1} of {len(bst_rank)})")
         print(f"{'Abilities:':<12}{', '.join(result['abilities'])}")
 
 day_3(pokedex)
+
+#print(bst_ranking(pokedex=pokedex))
