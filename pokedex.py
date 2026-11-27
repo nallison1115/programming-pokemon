@@ -15,7 +15,7 @@ with open('data/pokedex.json', 'r', encoding='utf-8') as file:
 #print(pokedex)
 
 # Print a count of the pokedex variable
-print(len(pokedex))
+print(f"The Pokedex has {len(pokedex)} entries")
 
 # Select the first pokemon in the variable
 print(f"#{pokedex[0]['dex_number']} {pokedex[0]['name']}")
@@ -25,4 +25,4 @@ print(f"#{pokedex[-1]['dex_number']} {pokedex[-1]['name']} ({'/'.join(pokedex[-1
 
 # Loop over every pokemon
 for i in pokedex:
-    print(f"#{i['dex_number']:<6} {i['name']:<6} ({'/'.join(i['types']):<6})")
+    print(f"#{i['dex_number']:<4} {i['name']:<10} ({'/'.join(i['types'])})")
