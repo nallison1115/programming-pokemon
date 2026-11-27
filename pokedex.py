@@ -9,10 +9,10 @@ import json
 
 # Functions
 def find_pokemon(pokedex, name):
-        for i in pokedex:
-            if i['name'].lower() == name.lower().strip():
-                return i
-        return None
+    for i in pokedex:
+        if i['name'].lower() == name.lower().strip():
+            return i
+    return None
 
 
 # Import json data into variable
