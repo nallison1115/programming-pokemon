@@ -62,6 +62,7 @@ def day_2(pokedex):
         print(f"{'Sp. Atk:':<12} {results['base_stats']['sp_attack']}")
         print(f"{'Sp. Def:':<12} {results['base_stats']['sp_defense']}")
         print(f"{'Speed:':<12} {results['base_stats']['speed']}")
+        print(f"{'Abilities:':<12} {', '.join(results['abilities'])}")
 
 # Import json data into variable
 with open('data/pokedex.json', 'r', encoding='utf-8') as file:
