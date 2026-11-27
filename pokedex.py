@@ -8,10 +8,15 @@ import json
 
 
 # Functions
-def find_pokemon(pokedex, name):
-    for i in pokedex:
-        if i['name'].lower() == name.lower().strip():
-            return i
+def find_pokemon(pokedex, name=None, dex_id=None):
+    if name is not None:
+        for i in pokedex:
+            if i['name'].lower() == name.lower().strip():
+                return i
+    elif dex_id is not None:
+        for i in pokedex:
+            if i['dex_number'] == int(dex_id):
+                return i
     return None
 
 
@@ -54,8 +59,11 @@ def day_1(pokedex):
 
 # Day 2
 def day_2(pokedex):
-    search_name = input("Which Pokemon? ")
-    result = find_pokemon(pokedex, search_name)
+    search_input = input("Which Pokemon? ")
+    if search_input.isdigit():
+        result = find_pokemon(pokedex, dex_id=search_input)
+    else:
+        result = find_pokemon(pokedex, name=search_input)
 
     if result is None:
         print("That Pokemon isn't in the Pokedex.")
