@@ -19,6 +19,26 @@ def find_pokemon(pokedex, name=None, dex_id=None):
                 return i
     return None
 
+# Helper to convert normalize input and convert to int if digits
+def _normalize_input(input):
+    if input.strip().isdigit():
+        return int(input)
+    else:
+        return input.lower().strip()
+    return None
+
+def _stat_bar(value):
+    return "\u2588" * round(value / 10)
+
+# Important data
+stats_dict:dict = {
+    "hp": "HP",
+    "attack": "Attack",
+    "defense": "Defense",
+    "sp_attack": "Sp. Atk",
+    "sp_defense": "Sp. Def",
+    "speed": "Speed"
+}
 
 # Import json data into variable
 with open('data/pokedex.json', 'r', encoding='utf-8') as file:
@@ -80,4 +100,24 @@ def day_2(pokedex):
         print(f"{'Speed:':<12} {result['base_stats']['speed']}")
         print(f"{'Abilities:':<12} {', '.join(result['abilities'])}")
 
-day_2(pokedex)
+# Day 3
+def day_3(pokedex):
+    bst = []
+    search_input = input("Which Pokemon? ")
+    normal_search_input = _normalize_input(search_input)
+
+    if type(normal_search_input) is int:
+        result = find_pokemon(pokedex, dex_id=normal_search_input)
+    else:
+        result = find_pokemon(pokedex, name=normal_search_input)
+
+    print()
+    print(f"#{result['dex_number']} {result['name']}")
+    print(f"{'Type:':<12}{'/'.join(result['types'])}")
+    for k,v in stats_dict.items():
+        print(f"{v:<12}{result['base_stats'][k]:<5}{_stat_bar(result['base_stats'][k])}")
+        bst.append(int(result['base_stats'][k]))
+    print(f"{'Total:':<12}{sum(bst)}")
+    print(f"{'Abilities:':<12}{', '.join(result['abilities'])}")
+
+day_3(pokedex)
