@@ -4,7 +4,7 @@
 **Level:** 1
 **Total XP:** 400 / 500 to Level 2
 **Streak:** 🔥 2 days
-**Partner Pokemon:** _(pick one from data/pokedex.json)_
+**Partner Pokemon:** #359 Absol (Dark)
 
 ## Badges
 
