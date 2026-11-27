@@ -7,6 +7,18 @@ See lessons/week-01-pokedex.md for today's challenge.
 import json
 
 
+# Functions
+def find_pokemon(pokedex, name):
+        for i in pokedex:
+            if i['name'].lower() == name.lower().strip():
+                return i
+        return None
+
+
+# Import json data into variable
+with open('data/pokedex.json', 'r', encoding='utf-8') as file:
+    pokedex = json.load(file)
+
 # Day 1 starts here. Write your code below.
 def day_1(pokedex):
     # Print a count of the pokedex variable
@@ -42,30 +54,21 @@ def day_1(pokedex):
 
 # Day 2
 def day_2(pokedex):
-    def find_pokemon(pokedex, name):
-            for i in pokedex:
-                if i['name'].lower() == name.lower().strip():
-                    return i
-            return None
+    search_name = input("Which Pokemon? ")
+    result = find_pokemon(pokedex, search_name)
 
-    search_name = input("Name of Pokemon: ")
-    results = find_pokemon(pokedex, search_name)
-
-    if results == None:
-        print("That Pokemon is not in the Pokedex.")
-    elif results is not None and len(results) > 0:
-        print(f"#{results['dex_number']} {results['name']}")
-        print(f"{'Type:':<12} {'/'.join(results['types'])}")
-        print(f"{'HP:':<12} {results['base_stats']['hp']}")
-        print(f"{'Attack:':<12} {results['base_stats']['attack']}")
-        print(f"{'Defense:':<12} {results['base_stats']['defense']}")
-        print(f"{'Sp. Atk:':<12} {results['base_stats']['sp_attack']}")
-        print(f"{'Sp. Def:':<12} {results['base_stats']['sp_defense']}")
-        print(f"{'Speed:':<12} {results['base_stats']['speed']}")
-        print(f"{'Abilities:':<12} {', '.join(results['abilities'])}")
-
-# Import json data into variable
-with open('data/pokedex.json', 'r', encoding='utf-8') as file:
-    pokedex = json.load(file)
+    if result is None:
+        print("That Pokemon isn't in the Pokedex.")
+    else:
+        print()
+        print(f"#{result['dex_number']} {result['name']}")
+        print(f"{'Type:':<12} {'/'.join(result['types'])}")
+        print(f"{'HP:':<12} {result['base_stats']['hp']}")
+        print(f"{'Attack:':<12} {result['base_stats']['attack']}")
+        print(f"{'Defense:':<12} {result['base_stats']['defense']}")
+        print(f"{'Sp. Atk:':<12} {result['base_stats']['sp_attack']}")
+        print(f"{'Sp. Def:':<12} {result['base_stats']['sp_defense']}")
+        print(f"{'Speed:':<12} {result['base_stats']['speed']}")
+        print(f"{'Abilities:':<12} {', '.join(result['abilities'])}")
 
 day_2(pokedex)
