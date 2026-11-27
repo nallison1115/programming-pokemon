@@ -2,7 +2,7 @@
 
 **Trainer:** Nathan
 **Level:** 1
-**Total XP:** 150 / 500 to Level 2
+**Total XP:** 250 / 500 to Level 2
 **Streak:** 🔥 1 day
 **Partner Pokemon:** _(pick one from data/pokedex.json)_
 
@@ -20,7 +20,7 @@
 | Date | Day | Route | Main (100) | ✨ Shiny (50) | XP earned |
 |------|-----|-------|:----------:|:------------:|----------:|
 | 2026-11-26 | 1 | Littleroot Town: Read the Pokedex | ✅ | ✅ | 150 |
-| | 2 | Route 101: Find a Pokemon | ⬜ | ⬜ | |
+| 2026-11-26 | 2 | Route 101: Find a Pokemon | ✅ | ⬜ | 100 |
 | | 3 | Oldale Town: Stat Bars | ⬜ | ⬜ | |
 | | 4 | Route 102: Filter by Type | ⬜ | ⬜ | |
 | | 5 | Petalburg Woods: The Menu Loop | ⬜ | ⬜ | |
