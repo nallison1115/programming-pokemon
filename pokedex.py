@@ -26,3 +26,21 @@ print(f"#{pokedex[-1]['dex_number']} {pokedex[-1]['name']} ({'/'.join(pokedex[-1
 # Loop over every pokemon
 for i in pokedex:
     print(f"#{i['dex_number']:<4} {i['name']:<10} ({'/'.join(i['types'])})")
+
+# Day 1 shiny
+# Count of Pokemon per Gen
+gen3 = list()
+gen4 = list()
+
+for i in pokedex:
+    if i.get('generation') == 3:
+        gen3.append(i)
+    else:
+        gen4.append(i)
+
+print(f"Gen 3: {len(gen3)} Pokemon")
+print(f"Gen 4: {len(gen4)} Pokemon")
+
+# Find the fast Pokemon
+by_speed = sorted(pokedex, key=lambda p: p["base_stats"]["speed"])
+print(f"Fastest: {by_speed[-1]["name"]:<7} ({by_speed[-1]['base_stats']['speed']})")
