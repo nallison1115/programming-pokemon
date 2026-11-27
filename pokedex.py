@@ -131,7 +131,6 @@ def day_3(pokedex):
     else:
         # Find highest base stat
         highest_stat = max(result['base_stats'], key=result['base_stats'].get)
-        print(type(highest_stat))
 
         # Get bst ranking
         bst_rank = bst_ranking(pokedex)
@@ -145,5 +144,3 @@ def day_3(pokedex):
         print(f"{'Abilities:':<12}{', '.join(result['abilities'])}")
 
 day_3(pokedex)
-
-#print(bst_ranking(pokedex=pokedex))
