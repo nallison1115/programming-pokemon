@@ -42,5 +42,5 @@ print(f"Gen 3: {len(gen3)} Pokemon")
 print(f"Gen 4: {len(gen4)} Pokemon")
 
 # Find the fast Pokemon
-by_speed = max(pokedex, key=lambda p: p['base_stats']['speed'])
-print(f"Fastest: {by_speed['name']} ({by_speed['base_stats']['speed']})")
+fastest = max(pokedex, key=lambda p: p['base_stats']['speed'])
+print(f"Fastest: {fastest['name']} ({fastest['base_stats']['speed']})")
