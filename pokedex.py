@@ -28,7 +28,7 @@ def _normalize_input(input):
     return None
 
 def _stat_bar(value):
-    return "\u2588" * round(value / 10)
+    return "\u2588" * (value // 10)
 
 # Important data
 stats_dict:dict = {
@@ -111,13 +111,16 @@ def day_3(pokedex):
     else:
         result = find_pokemon(pokedex, name=normal_search_input)
 
-    print()
-    print(f"#{result['dex_number']} {result['name']}")
-    print(f"{'Type:':<12}{'/'.join(result['types'])}")
-    for k,v in stats_dict.items():
-        print(f"{v:<12}{result['base_stats'][k]:<5}{_stat_bar(result['base_stats'][k])}")
-        bst.append(int(result['base_stats'][k]))
-    print(f"{'Total:':<12}{sum(bst)}")
-    print(f"{'Abilities:':<12}{', '.join(result['abilities'])}")
+    if result is None:
+        print("That Pokemon isn't in the Pokedex.")
+    else:
+        print()
+        print(f"#{result['dex_number']} {result['name']}")
+        print(f"{'Type:':<12}{'/'.join(result['types'])}")
+        for k,v in stats_dict.items():
+            print(f"{v:<12}{result['base_stats'][k]:<5}{_stat_bar(result['base_stats'][k])}")
+            bst.append(int(result['base_stats'][k]))
+        print(f"{'Total:':<12}{sum(bst)}")
+        print(f"{'Abilities:':<12}{', '.join(result['abilities'])}")
 
 day_3(pokedex)
