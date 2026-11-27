@@ -126,16 +126,15 @@ def day_3(pokedex):
     else:
         result = find_pokemon(pokedex, name=normal_search_input)
 
-    # Find highest base stat
-    highest_stat = max(result['base_stats'], key=result['base_stats'].get)
-    print(type(highest_stat))
-
-    # Get bst ranking
-    bst_rank = bst_ranking(pokedex)
-
     if result is None:
         print("That Pokemon isn't in the Pokedex.")
     else:
+        # Find highest base stat
+        highest_stat = max(result['base_stats'], key=result['base_stats'].get)
+        print(type(highest_stat))
+
+        # Get bst ranking
+        bst_rank = bst_ranking(pokedex)
         print()
         print(f"#{result['dex_number']} {result['name']}")
         print(f"{'Type:':<12}{'/'.join(result['types'])}")
