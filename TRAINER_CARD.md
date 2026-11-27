@@ -2,8 +2,8 @@
 
 **Trainer:** Nathan
 **Level:** 1
-**Total XP:** 0 / 500 to Level 2
-**Streak:** 🔥 0 days
+**Total XP:** 100 / 500 to Level 2
+**Streak:** 🔥 1 day
 **Partner Pokemon:** _(pick one from data/pokedex.json)_
 
 ## Badges
@@ -19,7 +19,7 @@
 
 | Date | Day | Route | Main (100) | ✨ Shiny (50) | XP earned |
 |------|-----|-------|:----------:|:------------:|----------:|
-| | 1 | Littleroot Town: Read the Pokedex | ⬜ | ⬜ | |
+| 2026-11-26 | 1 | Littleroot Town: Read the Pokedex | ✅ | ⬜ | 100 |
 | | 2 | Route 101: Find a Pokemon | ⬜ | ⬜ | |
 | | 3 | Oldale Town: Stat Bars | ⬜ | ⬜ | |
 | | 4 | Route 102: Filter by Type | ⬜ | ⬜ | |
