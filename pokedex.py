@@ -9,21 +9,20 @@ import json
 
 # Day 1 starts here. Write your code below.
 # Store json file data as variable and print
-with open("data/pokedex.json", "r", encoding="utf-8") as file:
+with open('data/pokedex.json', 'r', encoding='utf-8') as file:
     pokedex = json.load(file)
 
-print(pokedex)
+#print(pokedex)
 
 # Print a count of the pokedex variable
 print(len(pokedex))
 
 # Select the first pokemon in the variable
-print(f"{pokedex[0]["dex_number"]} {pokedex[0]["name"]}")
+print(f"#{pokedex[0]['dex_number']} {pokedex[0]['name']}")
 
 # Select the last pokemon in the variable and print typing
-print(f"{pokedex[-1]["dex_number"]} {pokedex[-1]["name"]} {"/".join(pokedex[-1]["types"])}")
+print(f"#{pokedex[-1]['dex_number']} {pokedex[-1]['name']} ({'/'.join(pokedex[-1]['types'])})")
 
 # Loop over every pokemon
 for i in pokedex:
-    print(f"{i["dex_number"]:<12} {i["name"]:<12} {"/".join(i["types"]):<12}")
-    
+    print(f"#{i['dex_number']:<6} {i['name']:<6} ({'/'.join(i['types']):<6})")
