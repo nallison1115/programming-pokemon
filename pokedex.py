@@ -52,8 +52,32 @@ def pokemon_of_type(pokedex, type_name):
 
 # Returns the top n of pokemon based on a specific stat
 def top_by_stat(pokedex, stat, n):
+
     p_stat = sorted(pokedex, key=lambda x: x['base_stats'][stat], reverse=True)[:n]
     return p_stat
+
+# Shiny day 4, return count of types sorted
+def type_counts(pokedex):
+    # Create set of types
+    t_set = set()
+    t_list = list()
+    t_dict = dict()
+
+    for i in pokedex:
+        for t in i['types']:
+            t_set.add(t)
+
+    # Propogate t_list first
+    for i in pokedex:
+        for x in i['types']:
+            t_list.append(x)
+
+    for ts in t_set:
+        t_dict[ts] = t_list.count(ts)
+
+    return t_dict
+
+            
 
 # Important data
 stats_dict:dict = {
@@ -167,5 +191,11 @@ def day_4(pokedex):
     p_names = [x["name"] for x in p]
     print()
     print(f"{user_type_name} types ({len(p)}): {', '.join(p_names)}")
+
+    t_count = type_counts(pokedex)
+    sorted_type = dict(sorted(t_count.items(), key=lambda item: item[1], reverse=True))
+    print()
+    for k,v in sorted_type.items():
+        print(f"{k:<12}{v}")
 
 day_4(pokedex)
