@@ -2,7 +2,7 @@
 
 **Trainer:** Nathan
 **Level:** 2
-**Total XP:** 550 / 1000 to Level 3
+**Total XP:** 600 / 1000 to Level 3
 **Streak:** 🔥 3 days
 **Partner Pokemon:** #359 Absol (Dark)
 
@@ -22,7 +22,7 @@
 | 2026-11-26 | 1 | Littleroot Town: Read the Pokedex | ✅ | ✅ | 150 |
 | 2026-11-26 | 2 | Route 101: Find a Pokemon | ✅ | ✅ | 150 |
 | 2026-11-27 | 3 | Oldale Town: Stat Bars | ✅ | ✅ | 150 |
-| 2026-11-28 | 4 | Route 102: Filter by Type | ✅ | ⬜ | 100 |
+| 2026-11-28 | 4 | Route 102: Filter by Type | ✅ | ✅ | 150 |
 | | 5 | Petalburg Woods: The Menu Loop | ⬜ | ⬜ | |
 | | 6 | Route 104: Head-to-Head | ⬜ | ⬜ | |
 | | 7 | 🏟️ Gym Battle: The Full Pokedex (300) | ⬜ | ⬜ | |
