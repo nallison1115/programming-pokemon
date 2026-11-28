@@ -1,0 +1,6 @@
+# Merge test 🧪
+
+This file exists only to practice merging a pull request with `gh_merge_pr.sh`.
+It's safe to delete any time.
+
+> A wild PR appeared! You used MERGE. It's super effective!
