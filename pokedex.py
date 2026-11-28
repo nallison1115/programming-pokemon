@@ -48,7 +48,7 @@ def _is_highest_stat(value, highest_value):
 # Return list of pokemon based on their type
 def pokemon_of_type(pokedex, type_name):
     results = [n for n in pokedex if type_name in n['types']]
-    return (results)
+    return results
 
 # Returns the top n of pokemon based on a specific stat
 def top_by_stat(pokedex, stat, n):
@@ -155,19 +155,17 @@ def day_3(pokedex):
 
 # Day 4
 def day_4(pokedex):
-       p_stat = 'speed'
-       p_count = 5
-       p_stats_sorted = top_by_stat(pokedex, p_stat, p_count)
-       print(f"Top {p_count} by {p_stat}:")
-       for r, x in enumerate(p_stats_sorted, start=1):
-           print(f"{r}{'.':<3}{x['name']:<12}{x['base_stats']['speed']}")
-       
-       user_type_name = "Dragon"
-       p = pokemon_of_type(pokedex, user_type_name)
-       p_names = [x["name"] for x in p]
-       print()
-       print(f"{user_type_name} types ({len(p)}): {', '.join(p_names)}")
+    p_stat = 'speed'
+    p_count = 5
+    p_stats_sorted = top_by_stat(pokedex, p_stat, p_count)
+    print(f"Top {p_count} by {stats_dict[p_stat]}:")
+    for r, x in enumerate(p_stats_sorted, start=1):
+        print(f"{r}{'.':<3}{x['name']:<12}{x['base_stats'][p_stat]}")
 
-       
+    user_type_name = "Dragon"
+    p = pokemon_of_type(pokedex, user_type_name)
+    p_names = [x["name"] for x in p]
+    print()
+    print(f"{user_type_name} types ({len(p)}): {', '.join(p_names)}")
 
 day_4(pokedex)
