@@ -13,6 +13,7 @@ else
     echo "Viewing Pull Request #$pr_number"
     gh pr view $pr_number
     echo "Do you want to merge $pr_number? [y]"
+    read -r pr_choice
     pr_choice=${pr_choice:-y}
     if [[ $pr_choice != 'y' ]]; then
         echo "Not merging pull request $pr_number at this time!"
