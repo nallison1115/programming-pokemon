@@ -48,7 +48,10 @@ def _is_highest_stat(value, highest_value):
 # Return list of pokemon based on their type
 def pokemon_of_type(pokedex, type_name):
     results = [n for n in pokedex if type_name in n['types']]
-    return results
+    if results:
+        return results
+    else:
+        return f"No {type_name} types in the Pokedex"
 
 # Returns the top n of pokemon based on a specific stat
 def top_by_stat(pokedex, stat, n):
@@ -77,8 +80,6 @@ def type_counts(pokedex):
 
     return t_dict
 
-            
-
 # Important data
 stats_dict:dict = {
     "hp": "HP",
@@ -92,6 +93,19 @@ stats_dict:dict = {
 # Import json data into variable
 with open('data/pokedex.json', 'r', encoding='utf-8') as file:
     pokedex = json.load(file)
+
+# Menu Text day_5
+menu_text = """
+=== POKEDEX ===
+1. Look up a Pokemon
+2. List Pokemon by type
+3. Top 5 by stat
+4. Quit
+"""
+
+# Menu input check
+menu_input = ['1','2','3','4']
+
 
 # Day 1 starts here. Write your code below.
 def day_1(pokedex):
@@ -198,4 +212,40 @@ def day_4(pokedex):
     for k,v in sorted_type.items():
         print(f"{k:<12}{v}")
 
-day_4(pokedex)
+# Day 5
+def day_5(pokedex):
+    loop_check = True
+    
+    while loop_check is True:
+        print(menu_text)
+        menu_choice = input()
+
+        if menu_choice not in menu_input:
+            print(f"Please pick a number from 1 to 4")
+            continue
+
+        match menu_choice:
+            case "1":
+                day_3(pokedex)
+            case "2":
+                p_names = list()
+                type_input = input("Which type? ").capitalize()
+                p = pokemon_of_type(pokedex, type_input.capitalize())
+                for i in p:
+                    p_names.append(i['name'])
+                print()
+                print(f"{type_input} types ({len(p)}): {', '.join(p_names)}")
+            case "3":
+                p_stat = input('Which Stat? ').strip().lower()
+                p_count = 5
+                p_stats_sorted = top_by_stat(pokedex, p_stat, p_count)
+                print()
+                print(f"Top {p_count} by {stats_dict[p_stat]}:")
+                for r, x in enumerate(p_stats_sorted, start=1):
+                    print(f"{r}{'.':<3}{x['name']:<12}{x['base_stats'][p_stat]}")
+            case "4":
+                print("Smell ya later!")
+                loop_check = False
+
+
+day_5(pokedex)
