@@ -48,10 +48,7 @@ def _is_highest_stat(value, highest_value):
 # Return list of pokemon based on their type
 def pokemon_of_type(pokedex, type_name):
     results = [n for n in pokedex if type_name in n['types']]
-    if results:
-        return results
-    else:
-        return f"No {type_name} types in the Pokedex"
+    return results
 
 # Returns the top n of pokemon based on a specific stat
 def top_by_stat(pokedex, stat, n):
@@ -221,28 +218,34 @@ def day_5(pokedex):
         menu_choice = input()
 
         if menu_choice not in menu_input:
-            print(f"Please pick a number from 1 to 4")
+            print(f"Please pick a number from 1 to 4.")
             continue
 
         match menu_choice:
             case "1":
                 day_3(pokedex)
             case "2":
-                p_names = list()
-                type_input = input("Which type? ").capitalize()
-                p = pokemon_of_type(pokedex, type_input.capitalize())
-                for i in p:
-                    p_names.append(i['name'])
-                print()
-                print(f"{type_input} types ({len(p)}): {', '.join(p_names)}")
+                type_input = input("Which type? ").strip().capitalize()
+                p = pokemon_of_type(pokedex, type_input)
+                if p:
+                    p_names = [x["name"] for x in p]
+                    print()
+                    print(f"{type_input} types ({len(p)}): {', '.join(p_names)}")
+                else:
+                    print(f"No {type_input} types in the Pokedex.")
             case "3":
-                p_stat = input('Which Stat? ').strip().lower()
-                p_count = 5
-                p_stats_sorted = top_by_stat(pokedex, p_stat, p_count)
-                print()
-                print(f"Top {p_count} by {stats_dict[p_stat]}:")
-                for r, x in enumerate(p_stats_sorted, start=1):
-                    print(f"{r}{'.':<3}{x['name']:<12}{x['base_stats'][p_stat]}")
+                p_stat = input("Which stat? ").strip().lower()
+                matches = [k for k, v in stats_dict.items() if p_stat == k or p_stat == v.lower()]
+                if not matches:
+                    print(f"I don't know that stat. Try one of: {', '.join(stats_dict.values())}")
+                else:
+                    p_stat = matches[0]
+                    p_count = 5
+                    p_stats_sorted = top_by_stat(pokedex, p_stat, p_count)
+                    print()
+                    print(f"Top {p_count} by {stats_dict[p_stat]}:")
+                    for r, x in enumerate(p_stats_sorted, start=1):
+                        print(f"{r}{'.':<3}{x['name']:<12}{x['base_stats'][p_stat]}")
             case "4":
                 print("Smell ya later!")
                 loop_check = False
