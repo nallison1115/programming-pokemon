@@ -248,10 +248,10 @@ def day_5(pokedex):
 
 # Main function. Without this guard, the script would execute and wait for input if the script was imported into another script.
 def main():
-    day_5(pokedex)
-
-if __name__ == "__main__":
     # Import json data into variable
     with open('data/pokedex.json', 'r', encoding='utf-8') as file:
         pokedex = json.load(file)
+    day_5(pokedex)
+
+if __name__ == "__main__":
     main()
