@@ -87,10 +87,6 @@ stats_dict:dict = {
     "speed": "Speed"
 }
 
-# Import json data into variable
-with open('data/pokedex.json', 'r', encoding='utf-8') as file:
-    pokedex = json.load(file)
-
 # Menu Text day_5
 menu_text = """
 === POKEDEX ===
@@ -250,9 +246,12 @@ def day_5(pokedex):
                 print("Smell ya later!")
                 loop_check = False
 
-# Main function
+# Main function. Without this guard, the script would execute and wait for input if the script was imported into another script.
 def main():
     day_5(pokedex)
 
 if __name__ == "__main__":
+    # Import json data into variable
+    with open('data/pokedex.json', 'r', encoding='utf-8') as file:
+        pokedex = json.load(file)
     main()
