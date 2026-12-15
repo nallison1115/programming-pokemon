@@ -246,6 +246,9 @@ def day_5(pokedex):
                 print("Smell ya later!")
                 loop_check = False
 
+# Day 6
+#def day_6(pokedex):
+
 # Main function. Without this guard, the script would execute and wait for input if the script was imported into another script.
 def main():
     # Import json data into variable
