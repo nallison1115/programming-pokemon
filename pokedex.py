@@ -250,5 +250,9 @@ def day_5(pokedex):
                 print("Smell ya later!")
                 loop_check = False
 
+# Main function
+def main():
+    day_5(pokedex)
 
-day_5(pokedex)
+if __name__ == "__main__":
+    main()
