@@ -35,6 +35,18 @@ def _normalize_input(input):
         return input.lower().strip()
     return None
 
+# Day 6 find a pokemon refactored day 3
+def _ask_for_pokemon(pokedex, prompt):
+    pokemon_input = input(prompt)
+    normal_search_input = _normalize_input(pokemon_input)
+
+    if type(normal_search_input) is int:
+        result = find_pokemon(pokedex, dex_id=normal_search_input)
+    else:
+        result = find_pokemon(pokedex, name=normal_search_input)
+
+    return result
+
 # Create stat bar
 def _stat_bar(value):
     return "\u2588" * (value // 10)
@@ -159,13 +171,7 @@ def day_2(pokedex):
 # Day 3
 def day_3(pokedex):
     bst = []
-    search_input = input("Which Pokemon? ")
-    normal_search_input = _normalize_input(search_input)
-
-    if type(normal_search_input) is int:
-        result = find_pokemon(pokedex, dex_id=normal_search_input)
-    else:
-        result = find_pokemon(pokedex, name=normal_search_input)
+    result = _ask_for_pokemon(pokedex,"Which Pokemon? ")
 
     if result is None:
         print("That Pokemon isn't in the Pokedex.")
@@ -254,7 +260,7 @@ def main():
     # Import json data into variable
     with open('data/pokedex.json', 'r', encoding='utf-8') as file:
         pokedex = json.load(file)
-    day_5(pokedex)
+    day_3(pokedex)
 
 if __name__ == "__main__":
     main()
