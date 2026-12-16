@@ -230,7 +230,7 @@ def day_5(pokedex):
         menu_choice = input()
 
         if menu_choice not in menu_input:
-            print(f"Please pick a number from 1 to 4.")
+            print(f"Please pick a number from 1 to 5.")
             continue
 
         match menu_choice:
