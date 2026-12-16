@@ -57,6 +57,15 @@ def _is_highest_stat(value, highest_value):
         return "\u2b50"
     return ""
 
+# Helper that returns >, <, or =
+def _compare(num1, num2):
+    if num1 > num2:
+        return ">"
+    elif num1 < num2:
+        return "<"
+    else:
+        return "="
+
 # Return list of pokemon based on their type
 def pokemon_of_type(pokedex, type_name):
     results = [n for n in pokedex if type_name in n['types']]
@@ -105,11 +114,12 @@ menu_text = """
 1. Look up a Pokemon
 2. List Pokemon by type
 3. Top 5 by stat
-4. Quit
+4. Head-to-Head
+5. Quit
 """
 
 # Menu input check
-menu_input = ['1','2','3','4']
+menu_input = ['1','2','3','4','5']
 
 
 # Day 1 starts here. Write your code below.
@@ -249,18 +259,47 @@ def day_5(pokedex):
                     for r, x in enumerate(p_stats_sorted, start=1):
                         print(f"{r}{'.':<3}{x['name']:<12}{x['base_stats'][p_stat]}")
             case "4":
+                day_6(pokedex)
+            case "5":
                 print("Smell ya later!")
                 loop_check = False
 
 # Day 6
-#def day_6(pokedex):
+def day_6(pokedex):
+    first = _ask_for_pokemon(pokedex,"First Pokemon: ")
+    second = _ask_for_pokemon(pokedex,"Second Pokemon: ")
+    first_bst = []
+    second_bst = []
+
+    if first is None or second is None:
+        print("A Pokemon wasn't in the Pokedex.")
+        return
+
+    # Build your header column first
+    print(f"{'':<8}{first['name']:>12}{'':^3}{second['name']:<12}")
+
+    # Start looping through the stats dict and picking out those stats
+    for k,v in stats_dict.items():
+        first_stat = first['base_stats'][k]
+        second_stat = second['base_stats'][k]
+        symbol = _compare(first_stat, second_stat)
+        first_bst.append(int(first_stat))
+        second_bst.append(int(second_stat))
+
+        print(f"{v:<8}{first_stat:>12}{symbol:^3}{second_stat:<12}")
+
+    first_sum = sum(first_bst)
+    second_sum = sum(second_bst)
+
+    symbol = _compare(first_sum, second_sum)
+    print(f"{'Total':<8}{first_sum:>12}{symbol:^3}{second_sum:<12}")
 
 # Main function. Without this guard, the script would execute and wait for input if the script was imported into another script.
 def main():
     # Import json data into variable
     with open('data/pokedex.json', 'r', encoding='utf-8') as file:
         pokedex = json.load(file)
-    day_3(pokedex)
+    day_5(pokedex)
 
 if __name__ == "__main__":
     main()
