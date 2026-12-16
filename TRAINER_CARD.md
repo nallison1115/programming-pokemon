@@ -2,8 +2,8 @@
 
 **Trainer:** Nathan
 **Level:** 2
-**Total XP:** 750 / 1000 to Level 3
-**Streak:** 🔥 1 day
+**Total XP:** 850 / 1000 to Level 3
+**Streak:** 🔥🔥 2 days
 **Partner Pokemon:** #359 Absol (Dark)
 
 ## Badges
@@ -24,5 +24,5 @@
 | 2026-11-27 | 3 | Oldale Town: Stat Bars | ✅ | ✅ | 150 |
 | 2026-11-28 | 4 | Route 102: Filter by Type | ✅ | ✅ | 150 |
 | 2026-12-14 | 5 | Petalburg Woods: The Menu Loop | ✅ | ✅ | 150 |
-| | 6 | Route 104: Head-to-Head | ⬜ | ⬜ | |
+| 2026-12-15 | 6 | Route 104: Head-to-Head | ✅ | ⬜ | 100 |
 | | 7 | 🏟️ Gym Battle: The Full Pokedex (300) | ⬜ | ⬜ | |
