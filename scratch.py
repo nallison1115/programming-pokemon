@@ -31,6 +31,18 @@ def _bst_sum(pokemon):
 
 print("Who's that Pokemon?")
 print(f"Type: {'/'.join(random_pokemon['types'])}   BST: {_bst_sum(random_pokemon)}")
-for guess_number in range(1, 4):
-    print(f"Guess {guess_number} of 3: ")
 print(random_pokemon['name'])
+
+guess_number = 1
+while guess_number <= 3:
+    guess_attempt = input(f"Guess {guess_number} of 3: ")
+
+    if guess_attempt.strip().lower() == random_pokemon['name'].lower():
+        print(f"It's {random_pokemon['name']}! 🎉")
+        break
+    else:
+        print("Nope!")
+        guess_number = guess_number + 1
+
+else:
+    print(f"Out of guesses ☹️. It was {random_pokemon['name']}.")

@@ -4,7 +4,7 @@ Run with:  python pokedex.py
 See lessons/week-01-pokedex.md for today's challenge.
 """
 
-import json
+import json, random
 
 
 # Functions
@@ -26,6 +26,26 @@ def bst_ranking(pokedex):
         sorted_data = dict(sorted(bst_all.items(), key=lambda item: (-item[1], item[0])))
         bst_list = list(sorted_data.keys())
     return bst_list
+
+# Who's that Pokemon guesser game
+def whos_that_pokemon(pokedex):
+    random_pokemon = random.choice(pokedex)
+    print("Who's that Pokemon?")
+    print(f"Type: {'/'.join(random_pokemon['types'])}   BST: {_bst_sum(random_pokemon)}")
+
+    guess_number = 1
+    while guess_number <= 3:
+        guess_attempt = input(f"Guess {guess_number} of 3: ")
+
+        if guess_attempt.strip().lower() == random_pokemon['name'].lower():
+            print(f"It's {random_pokemon['name']}! 🎉")
+            break
+        else:
+            print("Nope!")
+            guess_number = guess_number + 1
+
+    else:
+        print(f"Out of guesses ☹️. It was {random_pokemon['name']}.")
 
 # Helper to convert normalize input and convert to int if digits
 def _normalize_input(input):
@@ -65,6 +85,11 @@ def _compare(num1, num2):
         return "<"
     else:
         return "="
+
+# BST sum helper
+def _bst_sum(pokemon):
+    bst_sum = sum(pokemon['base_stats'].values())
+    return bst_sum
 
 # Return list of pokemon based on their type
 def pokemon_of_type(pokedex, type_name):
@@ -115,11 +140,12 @@ menu_text = """
 2. List Pokemon by type
 3. Top 5 by stat
 4. Head-to-Head
-5. Quit
+5. Who's that Pokemon?
+6. Quit
 """
 
 # Menu input check
-menu_input = ['1','2','3','4','5']
+menu_input = ['1','2','3','4','5', '6']
 
 
 # Day 1 starts here. Write your code below.
@@ -230,7 +256,7 @@ def day_5(pokedex):
         menu_choice = input()
 
         if menu_choice not in menu_input:
-            print(f"Please pick a number from 1 to 5.")
+            print(f"Please pick a number from 1 to 6.")
             continue
 
         match menu_choice:
@@ -261,6 +287,8 @@ def day_5(pokedex):
             case "4":
                 day_6(pokedex)
             case "5":
+                whos_that_pokemon(pokedex)
+            case "6":
                 print("Smell ya later!")
                 loop_check = False
 
